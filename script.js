@@ -39,20 +39,21 @@
   function measure(){centers=methods.map(s=>{const r=$('.step-number',s).getBoundingClientRect();return r.top+scrollY+r.height/2;});const top=$('.method-steps').getBoundingClientRect().top+scrollY;track.style.top=`${centers[0]-top}px`;track.style.height=`${centers.at(-1)-centers[0]}px`;track.style.bottom='auto';updateLine();}
   addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(updateLine);}},{passive:true});addEventListener('resize',measure);document.fonts.ready.then(measure);measure();
   // Simulador automático: una interacción tiene prioridad definitiva sobre el temporizador.
+  const flowReduce=matchMedia('(prefers-reduced-motion: reduce)');
   const flow=$('.flow-demo'),tabs=$$('[data-flow]'),panels=$$('.flow-panel'),next=$('#flow-next');let active=0,interacted=false,visible=false,timer;
   $('.flow-tabs').hidden=false;$('.flow-controls').hidden=false;flow.classList.add('flow-enhanced');
   function select(index,focus=false,animate=true){
     active=index;tabs.forEach((t,i)=>{t.setAttribute('aria-selected',String(i===index));t.tabIndex=i===index?0:-1;});panels.forEach((p,i)=>{p.hidden=i!==index;});
     next.innerHTML=index===3?'Volver al inicio <span aria-hidden="true">↺</span>':'Siguiente etapa <span aria-hidden="true">→</span>';
-    if(animate){enter($('.flow-explainer',panels[index]),-24,0);enter($('.flow-visual',panels[index]),24,0,100);visual($('.flow-visual',panels[index]));}if(focus)tabs[index].focus({preventScroll:true});
+    if(animate&&!flowReduce.matches){enter($('.flow-explainer',panels[index]),-24,0);enter($('.flow-visual',panels[index]),24,0,100);visual($('.flow-visual',panels[index]));}if(focus)tabs[index].focus({preventScroll:true});
   }
   const stop=()=>{interacted=true;clearTimeout(timer);};
-  function auto(){clearTimeout(timer);if(interacted||!visible||document.hidden)return;timer=setTimeout(()=>{select((active+1)%4);auto();},4400);}
+  function auto(){clearTimeout(timer);if(interacted||!visible||document.hidden||flowReduce.matches)return;timer=setTimeout(()=>{select((active+1)%4);auto();},4400);}
   panels.forEach((p,i)=>{p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',tabs[i].id);p.tabIndex=0;});
   tabs.forEach((t,i)=>{t.addEventListener('click',()=>{stop();select(i);});t.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();stop();select(e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowRight'?1:3))%4,true);});});
   next.addEventListener('click',()=>{stop();select((active+1)%4);});flow.addEventListener('click',stop);flow.addEventListener('focusin',stop);select(0,false,false);
-  function sizeFlow(){flow.style.removeProperty('--flow-height');let height=0;panels.forEach(p=>{p.hidden=false;height=Math.max(height,p.offsetHeight);p.hidden=true;});panels[active].hidden=false;flow.style.setProperty('--flow-height',`${height}px`);}
-  addEventListener('resize',sizeFlow);document.fonts.ready.then(sizeFlow);sizeFlow();
+  // CSS mantiene la altura sin mediciones ni alternar paneles durante resize.
+  flowReduce.addEventListener('change',()=>{if(flowReduce.matches)flow.getAnimations({subtree:true}).forEach(effect=>effect.cancel());auto();});
   // Acordeón suave; details/summary permanece funcional sin JavaScript.
   $$('.faq details').forEach(details=>{let transition;const summary=$('summary',details);summary.addEventListener('click',event=>{
     event.preventDefault();transition?.cancel();const closing=details.open,start=details.getBoundingClientRect().height;if(!closing)details.open=true;
@@ -82,7 +83,7 @@
   if (!ctx) return;
   const brand = document.querySelector('.hero-brand-watermark');
   const hero = document.querySelector('#inicio');
-  const lightSection = document.querySelector('#diagnostico');
+  const lightSection = document.querySelector('#preguntas');
   let width, height, points = [], previous = 0, ratio;
   function resize() {
     width = innerWidth; height = innerHeight; ratio = Math.min(devicePixelRatio || 1, 1.5);
@@ -117,10 +118,11 @@
       ctx.fillStyle = point.red ? `rgba(215,38,46,${point.opacity})` : `rgba(242,237,228,${point.opacity})`;
       ctx.beginPath(); ctx.arc(x, point.y, point.radius, 0, Math.PI * 2); ctx.fill();
     }
-    // La zona de diagnóstico conserva su fondo hueso limpio.
+    // Preguntas frecuentes conserva su fondo hueso limpio.
     if (lightBottom > 0 && lightTop < height) ctx.clearRect(0, Math.max(0, lightTop), width, Math.min(height, lightBottom) - Math.max(0, lightTop));
   }
   addEventListener('resize', resize);
   addEventListener('scroll', () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(updateBrand); } }, { passive: true });
   resize(); requestAnimationFrame(frame);
 })();
+
