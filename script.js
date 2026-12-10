@@ -126,3 +126,23 @@
   resize(); requestAnimationFrame(frame);
 })();
 
+
+/* Oculta la barra al bajar; vuelve al subir, sin alterar el layout. */
+(() => {
+  const header = document.querySelector('.header');
+  let anchor = Math.max(0, scrollY), queued = false;
+  function update() {
+    queued = false;
+    const y = Math.max(0, scrollY), delta = y - anchor;
+    if (y < header.offsetHeight || header.contains(document.activeElement)) {
+      header.classList.remove('is-scroll-hidden'); header.inert = false; anchor = y; return;
+    }
+    if (Math.abs(delta) < 10) return;
+    const hide = delta > 0;
+    header.classList.toggle('is-scroll-hidden', hide);
+    header.inert = hide;
+    anchor = y;
+  }
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  header.addEventListener('focusin', () => { header.classList.remove('is-scroll-hidden'); header.inert = false; });
+})();
