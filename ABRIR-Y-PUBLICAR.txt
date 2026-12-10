@@ -1,0 +1,3 @@
+Abre index.html con doble clic. Si ya estaba abierta, recarga con Ctrl + F5. Para publicar, sube el contenido de esta carpeta a tu alojamiento estático sin cambiar las rutas. No requiere compilación.
+
+WhatsApp: +506 7092 9770. El enlace se edita en index.html, clase whatsapp-float. Las partículas y la marca de fondo están en styles.css y al final de script.js. La foto, el video, textos y secciones se conservan.
