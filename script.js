@@ -134,7 +134,7 @@
   function update() {
     queued = false;
     const y = Math.max(0, scrollY), delta = y - anchor;
-    if (y < header.offsetHeight || header.contains(document.activeElement)) {
+    if (y < header.offsetHeight) {
       header.classList.remove('is-scroll-hidden'); header.inert = false; anchor = y; return;
     }
     if (Math.abs(delta) < 10) return;
