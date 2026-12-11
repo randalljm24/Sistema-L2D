@@ -142,13 +142,6 @@ body{isolation:isolate;overflow-x:clip}
 .audience .problem-list li>span{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:1px solid #D7262E99;border-radius:50%;background:#D7262E12;color:#EF4951;font-size:1.6rem;font-weight:400;line-height:1}
 @media(max-width:520px){.audience .problem-list li,.audience .problem-list li:first-child{padding:16px 14px;gap:13px;font-size:1rem}.audience .problem-list li>span{flex-basis:34px;width:34px;height:34px;font-size:1.4rem}}
 
-/* Pausa accesible y discreta, visible durante la reproducción. */
-.video-pause-control{position:absolute;top:10px;right:10px;z-index:5;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #ffffff40;border-radius:50%;background:#0b0b0cbf;color:#fff;cursor:pointer;transition:background .18s,transform .18s}
-.video-pause-control svg{width:20px;height:20px;pointer-events:none}
-.video-pause-control:hover{background:#0b0b0ceb;transform:scale(1.05)}
-.video-pause-control:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
-.video-pause-control[hidden]{display:none}
-
 /* Logo del encabezado más pequeño; el logo del pie conserva su tamaño. */
 .header .brand img{width:92px;height:auto}
 @media(max-width:800px){.header .brand img{width:82px}}

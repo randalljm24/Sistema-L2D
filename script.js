@@ -167,12 +167,9 @@
   const button = document.querySelector('.video-play-overlay');
   if (!video || !button) return;
   video.closest('.film-frame').classList.add('custom-play-ready');
-  const pause = document.querySelector('.video-pause-control');
   const update = () => {
     button.hidden = !video.paused || video.currentTime >= 91 || video.ended;
-    if (pause) pause.hidden = video.paused || video.ended;
   };
-  pause?.addEventListener('click', () => video.pause());
   button.addEventListener('click', async () => {
     try { await video.play(); } catch { update(); }
   });
