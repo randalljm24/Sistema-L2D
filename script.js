@@ -166,9 +166,11 @@
   const video = document.querySelector('#l2d-film');
   const button = document.querySelector('.video-play-overlay');
   if (!video || !button) return;
-  video.closest('.film-frame').classList.add('custom-play-ready');
+  const frame = video.closest('.film-frame');
+  frame.classList.add('custom-play-ready');
   const update = () => {
     button.hidden = !video.paused || video.currentTime >= 91 || video.ended;
+    frame.classList.toggle('suppress-native-overlay', !button.hidden || video.currentTime >= 91);
   };
   button.addEventListener('click', async () => {
     try { await video.play(); } catch { update(); }
