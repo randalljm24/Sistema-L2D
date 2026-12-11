@@ -115,3 +115,23 @@ body{isolation:isolate;overflow-x:clip}
 .video-play-overlay:focus-visible{outline:3px solid var(--bone);outline-offset:5px}
 .custom-play-ready video::-webkit-media-controls-overlay-play-button,.custom-play-ready video::-webkit-media-controls-start-playback-button{display:none!important}
 @media(max-width:800px){.mobile-booking{display:none!important}.header .button.booking-cta{gap:8px;padding:7px 7px 7px 12px}.header .booking-arrow{flex-basis:26px;width:26px;height:26px}.video-play-overlay{width:76px;height:76px}.video-play-overlay svg{width:36px;height:36px}}
+
+/* Solo el reproductor: halo expansivo y trazo que recorre su perímetro. */
+.video-play-overlay{width:76px;height:76px}
+.video-play-overlay svg{width:34px;height:34px}
+.video-play-overlay::before,.video-play-overlay::after{content:"";position:absolute;inset:-1px;border:1.5px solid #EF4951;border-radius:50%;pointer-events:none;animation:video-play-ripple 2.6s cubic-bezier(.2,.55,.45,1) infinite}
+.video-play-overlay::after{animation-delay:-1.3s}
+@keyframes video-play-ripple{0%{transform:scale(1);opacity:.65}85%,100%{transform:scale(1.65);opacity:0}}
+.video-border-trail{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible;border-radius:inherit}
+.video-border-trail rect{fill:none;stroke:#EF4951;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:12 88;animation:video-border-orbit 5.5s linear infinite;filter:drop-shadow(0 0 3px #D7262E88)}
+@keyframes video-border-orbit{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@media(max-width:800px){.video-play-overlay{width:62px;height:62px}.video-play-overlay svg{width:28px;height:28px}}
+
+/* El texto de agenda se centra independientemente de la flecha. */
+.button.booking-cta{justify-content:center;text-align:center;text-transform:uppercase;font-weight:800;padding-inline:56px;gap:0}
+.booking-cta .booking-arrow{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+.booking-cta:hover .booking-arrow{transform:translate(2px,-50%)}
+.header .button.booking-cta{padding-inline:42px;font-weight:800;gap:0}
+.header .booking-arrow{right:8px}
+@media(max-width:800px){.button.booking-cta{padding-inline:52px}.header .button.booking-cta{padding-inline:34px;font-size:clamp(.625rem,3vw,.75rem)}.header .booking-arrow{right:6px}}
+@media(max-width:360px){.hero-booking .button.booking-cta,.closing .button.booking-cta{font-size:.875rem;padding-inline:50px}}

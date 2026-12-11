@@ -172,3 +172,21 @@
   ['play','playing','pause','ended','timeupdate','seeked','loadedmetadata'].forEach(name => video.addEventListener(name, update));
   update();
 })();
+
+/* Ajusta el trazo al tamaño real del video, sin modificar su alto ni el scroll. */
+(() => {
+  const frame = document.querySelector('.film-frame');
+  const svg = frame?.querySelector('.video-border-trail');
+  const rect = svg?.querySelector('rect');
+  if (!frame || !rect) return;
+  const fit = () => {
+    const width = frame.clientWidth, height = frame.clientHeight;
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    rect.setAttribute('width', String(Math.max(0, width - 2)));
+    rect.setAttribute('height', String(Math.max(0, height - 2)));
+    rect.setAttribute('rx', String(Math.max(0, parseFloat(getComputedStyle(frame).borderRadius) - 1)));
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(frame);
+  else addEventListener('resize', fit);
+  fit();
+})();
