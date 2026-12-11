@@ -158,3 +158,10 @@ body{isolation:isolate;overflow-x:clip}
 .audience .section-intro h2{font-family:"L2D Cal Sans","Segoe UI",Arial,sans-serif;font-weight:600;font-synthesis:weight;font-size:clamp(2.65rem,4.6vw,4rem);line-height:1.08;letter-spacing:-.025em;text-transform:none;text-wrap:balance}
 
 .audience .talent u{text-underline-offset:.16em;text-decoration-thickness:2px}
+
+/* Movimiento exclusivo del CTA final, sin mover texto ni alterar el layout. */
+.closing .booking-cta{animation:closing-cta-glow 3.8s ease-in-out infinite}
+.closing .booking-cta::before{content:"";position:absolute;inset:-70% auto -70% 0;width:24%;background:linear-gradient(90deg,transparent,#ffffff32,transparent);transform:translateX(-180%) skewX(-18deg);animation:closing-cta-sheen 5.5s ease-in-out infinite;pointer-events:none;z-index:-1}
+@keyframes closing-cta-sheen{0%,10%{transform:translateX(-180%) skewX(-18deg)}38%,100%{transform:translateX(620%) skewX(-18deg)}}
+@keyframes closing-cta-glow{0%,100%{box-shadow:0 8px 26px #d7262e38}50%{box-shadow:0 10px 42px #d7262e65}}
+@media(prefers-reduced-motion:reduce){.closing .booking-cta,.closing .booking-cta::before{animation:none}.closing .booking-cta::before{opacity:0}}

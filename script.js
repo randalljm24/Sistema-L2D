@@ -2,14 +2,14 @@
 (() => {
   'use strict';
   const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
-  const ease='cubic-bezier(.22,1,.36,1)', effects=new WeakMap();
+  const ease='cubic-bezier(.25,.1,.25,1)', effects=new WeakMap();
   function motion(el,frames,options={}) {
     if(!el?.animate)return;
     effects.get(el)?.cancel();
-    const effect=el.animate(frames,{duration:800,easing:ease,fill:'backwards',...options});effects.set(el,effect);return effect;
+    const effect=el.animate(frames,{duration:650,easing:ease,fill:'backwards',...options});effects.set(el,effect);return effect;
   }
-  const enter=(el,x=0,y=30,delay=0)=>motion(el,[{opacity:0,transform:`translate(${x}px,${y}px)`},{opacity:1,transform:'translate(0,0)'}],{delay});
-  const sequence=(els,delay=100,gap=150)=>els.forEach((el,i)=>enter(el,0,18,delay+i*gap));
+  const enter=(el,x=0,y=20,delay=0)=>motion(el,[{opacity:0,transform:`translate(${x}px,${y}px)`},{opacity:1,transform:'translate(0,0)'}],{delay});
+  const sequence=(els,delay=100,gap=120)=>els.forEach((el,i)=>enter(el,0,12,delay+i*gap));
   function draw(path,delay=0){if(!path)return;const l=path.getTotalLength();motion(path,[{strokeDasharray:`${l}`,strokeDashoffset:`${l}`},{strokeDasharray:`${l}`,strokeDashoffset:'0'}],{duration:950,delay});}
   function visual(scope){
     const ad=$('.ad-ui',scope);if(ad)sequence([...ad.children],180,180);
@@ -28,13 +28,14 @@
   function method(step){
     if(seenMethods.has(step))return;
     seenMethods.add(step);
-    const options={duration:650,easing:'cubic-bezier(.25,.1,.25,1)'};
-    motion($('.method-copy',step),[{opacity:.15,transform:'translateX(-20px)'},{opacity:1,transform:'translateX(0)'}],options);
-    motion($('.method-visual',step),[{opacity:.15,transform:'translateX(20px)'},{opacity:1,transform:'translateX(0)'}],{...options,delay:70});
+    const options={duration:650,easing:ease};
+    const offset=innerWidth<=800?12:20;
+    motion($('.method-copy',step),[{opacity:.35,transform:`translateX(${-offset}px)`},{opacity:1,transform:'translateX(0)'}],options);
+    motion($('.method-visual',step),[{opacity:.35,transform:`translateX(${offset}px)`},{opacity:1,transform:'translateX(0)'}],{...options,delay:70});
     visual($('.method-visual',step));
   }
   function card(el){
-    const d=innerWidth>800?cards.indexOf(el)*180:0;enter(el,0,36,d);sequence($$('li',el),d+250,180);
+    const d=innerWidth>800?cards.indexOf(el)*180:0;enter(el,0,innerWidth<=800?18:24,d);sequence($$('li',el),d+250,180);
     $$('.assembly-piece',el).forEach((p,i)=>motion(p,[{opacity:0,transform:`translate(${(i-1)*20}px,${i===1?-18:18}px)`},{opacity:1,transform:'translate(0,0)'}],{delay:d+i*180,duration:900}));
     motion($('.signal-dot',el),[{transform:'translateX(0)'},{transform:'translateX(100px)'},{transform:'translateX(0)'}],{duration:2200,delay:d,iterations:2});
     $$('.report-line',el).forEach((p,i)=>draw(p,d+i*220));
@@ -71,21 +72,22 @@
   const movie=$('#l2d-film'),cta=$('#film-cta');const videoCta=()=>{cta.hidden=movie.currentTime<91;};['timeupdate','seeked','loadedmetadata','ended','emptied'].forEach(n=>movie.addEventListener(n,videoCta));videoCta();
   document.addEventListener('visibilitychange',()=>{if(document.hidden){movie.pause();clearTimeout(timer);}else auto();});
   if(!('IntersectionObserver'in window))return;
-  const entered=new WeakMap();
+  const entered=new WeakSet();
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
     if(!entry.isIntersecting)return;
     const el=entry.target;
     // Los pasos entran una sola vez y nunca se reinician durante la lectura.
-    if(methods.includes(el)){if(entry.intersectionRatio>=.1)method(el);return;}
-    const last=entered.get(el);if(last!==undefined&&performance.now()-last<1800)return;entered.set(el,performance.now());
+    if(methods.includes(el)){if(entry.intersectionRatio>=.1){method(el);observer.unobserve(el);}return;}
+    if(entered.has(el))return;
+    entered.add(el);observer.unobserve(el);
     if(el===counter)count();else if(cards.includes(el))card(el);else{
       const children=[...el.children].filter(c=>!c.classList.contains('portrait-frame'));
       if(el.matches('figure,.hero-film,.mechanism-strip,.service-connector,h1,h2,p')||!children.length)enter(el);else sequence(children,0,150);
       $$('.guarantee-outline,.guarantee-tick',el).forEach(p=>draw(p,300));
     }
-  }),{threshold:.1,rootMargin:'0px 0px -35px 0px'});
+  }),{threshold:[0,.1],rootMargin:'0px 0px 64px 0px'});
   $$('.reveal,.hero-copy >*,.hero-film,.hero-booking,.mechanism-strip,.method-step,.service-card,.service-connector,.revenue-value').forEach(el=>observer.observe(el));
-  const flowObserver=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){select(active);auto();}else clearTimeout(timer);},{threshold:.35});flowObserver.observe(flow);
+  const flowObserver=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)auto();else clearTimeout(timer);},{threshold:.35});flowObserver.observe(flow);
 })();
 
 /* Fondo ambiental: partículas ascendentes y marca que desaparece al bajar. */
