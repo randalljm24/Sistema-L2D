@@ -24,7 +24,15 @@
     draw($('.booking-check',scope),220);
   }
   const methods=$$('.method-step'),cards=$$('.service-card');
-  function method(step){enter($('.method-copy',step),-42,0);enter($('.method-visual',step),42,0,140);visual($('.method-visual',step));}
+  const seenMethods=new WeakSet();
+  function method(step){
+    if(seenMethods.has(step))return;
+    seenMethods.add(step);
+    const options={duration:650,easing:'cubic-bezier(.25,.1,.25,1)'};
+    motion($('.method-copy',step),[{opacity:.15,transform:'translateX(-20px)'},{opacity:1,transform:'translateX(0)'}],options);
+    motion($('.method-visual',step),[{opacity:.15,transform:'translateX(20px)'},{opacity:1,transform:'translateX(0)'}],{...options,delay:70});
+    visual($('.method-visual',step));
+  }
   function card(el){
     const d=innerWidth>800?cards.indexOf(el)*180:0;enter(el,0,36,d);sequence($$('li',el),d+250,180);
     $$('.assembly-piece',el).forEach((p,i)=>motion(p,[{opacity:0,transform:`translate(${(i-1)*20}px,${i===1?-18:18}px)`},{opacity:1,transform:'translate(0,0)'}],{delay:d+i*180,duration:900}));
@@ -65,8 +73,12 @@
   if(!('IntersectionObserver'in window))return;
   const entered=new WeakMap();
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-    if(!entry.isIntersecting)return;const el=entry.target,last=entered.get(el);if(last!==undefined&&performance.now()-last<1800)return;entered.set(el,performance.now());
-    if(el===counter)count();else if(methods.includes(el))method(el);else if(cards.includes(el))card(el);else{
+    if(!entry.isIntersecting)return;
+    const el=entry.target;
+    // Los pasos entran una sola vez y nunca se reinician durante la lectura.
+    if(methods.includes(el)){if(entry.intersectionRatio>=.1)method(el);return;}
+    const last=entered.get(el);if(last!==undefined&&performance.now()-last<1800)return;entered.set(el,performance.now());
+    if(el===counter)count();else if(cards.includes(el))card(el);else{
       const children=[...el.children].filter(c=>!c.classList.contains('portrait-frame'));
       if(el.matches('figure,.hero-film,.mechanism-strip,.service-connector,h1,h2,p')||!children.length)enter(el);else sequence(children,0,150);
       $$('.guarantee-outline,.guarantee-tick',el).forEach(p=>draw(p,300));
