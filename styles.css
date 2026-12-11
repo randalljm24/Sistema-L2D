@@ -141,3 +141,20 @@ body{isolation:isolate;overflow-x:clip}
 .audience .problem-list li,.audience .problem-list li:first-child{align-items:center;gap:16px;padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#141415,#09090a);font-weight:700;font-size:1.0625rem;line-height:1.45}
 .audience .problem-list li>span{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:1px solid #D7262E99;border-radius:50%;background:#D7262E12;color:#EF4951;font-size:1.6rem;font-weight:400;line-height:1}
 @media(max-width:520px){.audience .problem-list li,.audience .problem-list li:first-child{padding:16px 14px;gap:13px;font-size:1rem}.audience .problem-list li>span{flex-basis:34px;width:34px;height:34px;font-size:1.4rem}}
+
+/* Pausa accesible y discreta, visible durante la reproducción. */
+.video-pause-control{position:absolute;top:10px;right:10px;z-index:5;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #ffffff40;border-radius:50%;background:#0b0b0cbf;color:#fff;cursor:pointer;transition:background .18s,transform .18s}
+.video-pause-control svg{width:20px;height:20px;pointer-events:none}
+.video-pause-control:hover{background:#0b0b0ceb;transform:scale(1.05)}
+.video-pause-control:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+.video-pause-control[hidden]{display:none}
+
+/* Logo del encabezado más pequeño; el logo del pie conserva su tamaño. */
+.header .brand img{width:92px;height:auto}
+@media(max-width:800px){.header .brand img{width:82px}}
+@media(max-width:520px){.header .brand img{width:76px}}
+
+/* Encabezado de público con la misma familia contundente del hero. */
+.audience .section-intro h2{font-family:"L2D Cal Sans","Segoe UI",Arial,sans-serif;font-weight:600;font-synthesis:weight;font-size:clamp(2.65rem,4.6vw,4rem);line-height:1.08;letter-spacing:-.025em;text-transform:none;text-wrap:balance}
+
+.audience .talent u{text-underline-offset:.16em;text-decoration-thickness:2px}
