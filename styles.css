@@ -160,8 +160,20 @@ body{isolation:isolate;overflow-x:clip}
 .audience .talent u{text-underline-offset:.16em;text-decoration-thickness:2px}
 
 /* Movimiento exclusivo del CTA final, sin mover texto ni alterar el layout. */
-.closing .booking-cta{animation:closing-cta-glow 3.8s ease-in-out infinite}
-.closing .booking-cta::before{content:"";position:absolute;inset:-70% auto -70% 0;width:24%;background:linear-gradient(90deg,transparent,#ffffff32,transparent);transform:translateX(-180%) skewX(-18deg);animation:closing-cta-sheen 5.5s ease-in-out infinite;pointer-events:none;z-index:-1}
-@keyframes closing-cta-sheen{0%,10%{transform:translateX(-180%) skewX(-18deg)}38%,100%{transform:translateX(620%) skewX(-18deg)}}
+.closing .booking-cta{overflow:visible;animation:closing-cta-glow 3.8s ease-in-out infinite}
+.closing .booking-cta::before,.closing .booking-cta::after{content:"";position:absolute;inset:0;width:auto;border:1px solid #EF4951;border-radius:inherit;background:none;pointer-events:none;z-index:-1;transform:scale(1);transform-origin:center;animation:closing-cta-ring 2.8s cubic-bezier(.2,.55,.45,1) infinite;transition:none}
+.closing .booking-cta::after{animation-delay:-1.4s}
+.closing .booking-cta:hover::after{left:0}
+@keyframes closing-cta-ring{0%{transform:scale(1,1);opacity:0}12%{opacity:.6}100%{transform:scale(1.08,1.48);opacity:0}}
 @keyframes closing-cta-glow{0%,100%{box-shadow:0 8px 26px #d7262e38}50%{box-shadow:0 10px 42px #d7262e65}}
-@media(prefers-reduced-motion:reduce){.closing .booking-cta,.closing .booking-cta::before{animation:none}.closing .booking-cta::before{opacity:0}}
+@media(prefers-reduced-motion:reduce){.closing .booking-cta,.closing .booking-cta::before,.closing .booking-cta::after{animation:none}.closing .booking-cta::before,.closing .booking-cta::after{opacity:0}}
+
+/* Énfasis selectivo: color de marca y una línea limpia, como en la referencia. */
+.persuasive-underline,.audience .talent u.persuasive-underline{color:#EF4951;text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:.065em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+/* El logo del pie ocupa el centro real, independiente del ancho de los textos. */
+.footer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+.footer .brand{grid-column:2;grid-row:1;justify-self:center}
+.footer p{grid-column:1;grid-row:1;justify-self:start}
+.footer>a:last-child{grid-column:3;grid-row:1;justify-self:end}
+.footer{padding-block:14px 18px;gap:12px}
+@media(max-width:800px){.footer>a:last-child{align-self:start;margin-top:10px}}
