@@ -135,3 +135,9 @@ body{isolation:isolate;overflow-x:clip}
 .header .booking-arrow{right:8px}
 @media(max-width:800px){.button.booking-cta{padding-inline:52px}.header .button.booking-cta{padding-inline:34px;font-size:clamp(.625rem,3vw,.75rem)}.header .booking-arrow{right:6px}}
 @media(max-width:360px){.hero-booking .button.booking-cta,.closing .button.booking-cta{font-size:.875rem;padding-inline:50px}}
+
+/* Solo «Para quién es»: problemas con el tratamiento de la referencia. */
+.audience .problem-list{display:grid;gap:10px}
+.audience .problem-list li,.audience .problem-list li:first-child{align-items:center;gap:16px;padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#141415,#09090a);font-weight:700;font-size:1.0625rem;line-height:1.45}
+.audience .problem-list li>span{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:1px solid #D7262E99;border-radius:50%;background:#D7262E12;color:#EF4951;font-size:1.6rem;font-weight:400;line-height:1}
+@media(max-width:520px){.audience .problem-list li,.audience .problem-list li:first-child{padding:16px 14px;gap:13px;font-size:1rem}.audience .problem-list li>span{flex-basis:34px;width:34px;height:34px;font-size:1.4rem}}
