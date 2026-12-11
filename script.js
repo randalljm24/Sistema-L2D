@@ -146,3 +146,17 @@
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
   header.addEventListener('focusin', () => { header.classList.remove('is-scroll-hidden'); header.inert = false; });
 })();
+
+/* Reproducción central roja. Si JS falla, permanecen los controles nativos. */
+(() => {
+  const video = document.querySelector('#l2d-film');
+  const button = document.querySelector('.video-play-overlay');
+  if (!video || !button) return;
+  video.closest('.film-frame').classList.add('custom-play-ready');
+  const update = () => { button.hidden = !video.paused || video.currentTime >= 91 || video.ended; };
+  button.addEventListener('click', async () => {
+    try { await video.play(); } catch { update(); }
+  });
+  ['play','playing','pause','ended','timeupdate','seeked','loadedmetadata'].forEach(name => video.addEventListener(name, update));
+  update();
+})();
