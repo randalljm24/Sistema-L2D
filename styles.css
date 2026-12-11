@@ -173,3 +173,6 @@ body{isolation:isolate;overflow-x:clip}
 
 /* Conserva el control normal de reproducir/pausar en la barra inferior móvil. */
 @media(max-width:800px){.film-frame video::-webkit-media-controls-play-button{display:flex!important;opacity:1!important}}
+
+/* Solo las dos palabras de ejecución usan el rojo más oscuro de la marca. */
+.includes h2 .persuasive-underline{color:var(--red)}
