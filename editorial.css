@@ -80,17 +80,17 @@ h2,.audience .section-intro h2,.founder-copy h2{font-size:clamp(2.15rem,4vw,3.5r
 
 /* Titular del hero: tres niveles editoriales, sin modificar su fondo o preview. */
 .hero-vsl h1.hero-editorial-title{max-width:1180px;line-height:1.08;letter-spacing:-.025em;word-spacing:normal;font-weight:400;text-wrap:initial;color:#f4eee2}
-.hero-title-intro{display:block;font-family:"Bodoni Moda",Georgia,serif;font-weight:600;font-size:clamp(2.2rem,5.5vw,5.3rem);letter-spacing:-.04em;margin-bottom:.12em}
-.hero-title-focus{display:flex;justify-content:center;align-items:baseline;gap:.25em;font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(2.5rem,5.5vw,5.3rem);margin-bottom:.26em;white-space:nowrap}
+.hero-title-intro{display:block;font-family:"Bodoni Moda",Georgia,serif;font-weight:600;font-size:clamp(2.2rem,5.9vw,5.7rem);letter-spacing:-.04em;margin-bottom:.12em}
+.hero-title-focus{display:flex;justify-content:center;align-items:baseline;gap:.25em;font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(2.5rem,5.9vw,5.7rem);margin-bottom:.26em;white-space:nowrap}
 .hero-title-metal{position:relative;display:inline-block;font-weight:700;letter-spacing:-.035em;color:#d6aa64;background:linear-gradient(135deg,#fff5c8 0%,#f0cc88 16%,#9f6335 31%,#f5d795 45%,#c58d49 57%,#7c3427 77%,#d6a862 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.65px #deb272;filter:drop-shadow(0 1px 0 #fff0b955) drop-shadow(1px 3px 0 #5a1b17) drop-shadow(0 4px 8px #7d301838)}
 .hero-title-metal::before{content:"";position:absolute;top:.15em;left:.085em;width:.3em;height:.045em;background:radial-gradient(ellipse,#fff8dc,transparent 72%);filter:blur(.5px);pointer-events:none}
 .hero-title-metal::after{content:"";position:absolute;left:2%;right:2%;bottom:-.1em;height:2px;background:linear-gradient(90deg,transparent,#9b6634 10%,#edc784 40%,#e2b568 72%,transparent);pointer-events:none}
 .hero-title-focus em{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;font-style:italic;font-size:.83em;color:#e4cea0;letter-spacing:-.04em}
-.hero-title-ending{display:block;font-family:"L2D Cal Sans","Segoe UI",Arial,sans-serif;font-size:clamp(2rem,4.5vw,4.15rem);font-weight:400;line-height:1.16;letter-spacing:-.04em}
+.hero-title-ending{display:block;font-family:"L2D Cal Sans","Segoe UI",Arial,sans-serif;font-size:clamp(2rem,4.8vw,4.45rem);font-weight:400;line-height:1.16;letter-spacing:-.04em}
 .hero-title-muted{color:#a9aaa7}.hero-title-small{display:inline-block;position:relative}
 .hero-title-small::after{content:"";position:absolute;left:-2%;right:-2%;top:58%;height:1px;background:linear-gradient(90deg,#792423aa,#d45a4e,#8f3023a0);transform:rotate(-1.4deg);pointer-events:none}
-@media(max-width:800px){.hero-title-intro{font-size:clamp(2rem,6vw,3.8rem)}.hero-title-focus{font-size:clamp(1.65rem,5.7vw,3.6rem);gap:.25em;margin-top:.2em;margin-bottom:.45em}.hero-title-ending{font-size:clamp(1.6rem,5.35vw,3.2rem);letter-spacing:-.035em}}
-@media(max-width:420px){.hero-title-intro{font-size:clamp(1.9rem,8.4vw,2.3rem)}.hero-title-focus{font-size:clamp(1.4rem,6.5vw,1.85rem);gap:.3em}.hero-title-focus em{font-size:.8em}.hero-title-ending{font-size:clamp(1.3rem,6.8vw,1.8rem);letter-spacing:-.02em;word-spacing:.06em}}
+@media(max-width:800px){.hero-title-intro{font-size:clamp(2rem,6.3vw,4rem)}.hero-title-focus{font-size:clamp(1.65rem,6vw,3.8rem);gap:.25em;margin-top:.2em;margin-bottom:.45em}.hero-title-ending{font-size:clamp(1.6rem,5.65vw,3.4rem);letter-spacing:-.035em}}
+@media(max-width:420px){.hero-title-intro{font-size:clamp(1.9rem,calc(8vw + 4.8px),2.4rem)}.hero-title-focus{font-size:clamp(1.46rem,7vw,2rem);gap:.3em}.hero-title-focus em{font-size:.8em}.hero-title-ending{font-size:clamp(1.38rem,7.2vw,1.9rem);letter-spacing:-.02em;word-spacing:.06em}}
 @media(forced-colors:active){.hero-title-metal{background:none;-webkit-text-fill-color:CanvasText;-webkit-text-stroke:0;filter:none}.hero-title-metal::after,.hero-title-small::after{background:CanvasText}}
 
 /* Encabezado discreto: solo el logo y su llamada a la acción. */
@@ -121,3 +121,10 @@ h2,.audience .section-intro h2,.founder-copy h2{font-size:clamp(2.15rem,4vw,3.5r
 .includes .section-heading>p:last-child{max-width:820px}
 @media(max-width:800px){.header .button.booking-cta{font-size:9px;min-height:28px;padding:6px 10px}.statement-arrow{right:8%;width:36px;height:42px}.system-statement{max-width:620px}}
 @media(forced-colors:active){.reference-metal-red{background:none;-webkit-text-fill-color:CanvasText;-webkit-text-stroke:0}}
+
+/* Barra más baja y metodología condensada en seis pasos de lectura rápida. */
+.header-inner{height:56px}
+.method-step{grid-template-columns:minmax(0,1fr);gap:0;padding-block:20px}
+.method-copy h3{margin:0 0 6px}.method-copy p{max-width:720px;font-size:1rem;line-height:1.65}
+.method-steps{max-width:950px}.system-heading{margin-bottom:28px}
+@media(max-width:800px){.header-inner{height:48px}.method-step{padding-block:18px}.method-copy p{font-size:.9375rem}.system-section{padding-block:60px}}
