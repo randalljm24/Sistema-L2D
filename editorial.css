@@ -14,7 +14,7 @@ h2,.audience .section-intro h2,.founder-copy h2{font-size:clamp(2.15rem,4vw,3.5r
 .hero-booking{margin-top:28px;gap:6px}.cta-note{max-width:540px;line-height:1.7}
 .button.booking-cta,.header .button.booking-cta{text-transform:none;font-weight:650;box-shadow:none;background:var(--cta)}
 .button::after{background:none}.booking-cta .booking-arrow{background:#ffffffed}
-.hero-brand-watermark img{opacity:.35}.ambient-particles{opacity:.3}
+.hero-brand-watermark img{opacity:.35}.ambient-particles{opacity:.65}
 .video-border-trail{opacity:.5}
 .audience{gap:80px;padding-top:96px}.audience .problem-list{gap:12px}
 .audience .problem-list li,.audience .problem-list li:first-child{padding:24px;background:#111112;border-color:var(--line);border-radius:8px;font-weight:500}
@@ -92,3 +92,10 @@ h2,.audience .section-intro h2,.founder-copy h2{font-size:clamp(2.15rem,4vw,3.5r
 @media(max-width:800px){.hero-title-intro{font-size:clamp(2rem,6vw,3.8rem)}.hero-title-focus{font-size:clamp(1.65rem,5.7vw,3.6rem);gap:.25em;margin-top:.2em;margin-bottom:.45em}.hero-title-ending{font-size:clamp(1.6rem,5.35vw,3.2rem);letter-spacing:-.035em}}
 @media(max-width:420px){.hero-title-intro{font-size:clamp(1.9rem,8.4vw,2.3rem)}.hero-title-focus{font-size:clamp(1.4rem,6.5vw,1.85rem);gap:.3em}.hero-title-focus em{font-size:.8em}.hero-title-ending{font-size:clamp(1.3rem,6.8vw,1.8rem);letter-spacing:-.02em;word-spacing:.06em}}
 @media(forced-colors:active){.hero-title-metal{background:none;-webkit-text-fill-color:CanvasText;-webkit-text-stroke:0;filter:none}.hero-title-metal::after,.hero-title-small::after{background:CanvasText}}
+
+/* Encabezado discreto: solo el logo y su llamada a la acción. */
+.header .brand img{width:64px;height:auto}
+.header .button.booking-cta{font-size:.6875rem;line-height:1.2;min-height:34px;min-width:0;padding:8px 28px;border-radius:999px;gap:0}
+.header .booking-cta .booking-arrow{width:16px;height:16px;flex-basis:16px;right:7px;background:none;box-shadow:none;color:var(--bone)}
+.header .booking-cta .booking-arrow svg{width:13px;height:13px}
+@media(max-width:800px){.header .brand img{width:52px}.header .button.booking-cta{font-size:.625rem;min-height:32px;padding:8px 25px}.header .booking-cta .booking-arrow{right:6px;width:14px;height:14px}}
