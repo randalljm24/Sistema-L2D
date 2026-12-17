@@ -58,3 +58,16 @@ h2,.audience .section-intro h2,.founder-copy h2{font-size:clamp(2.15rem,4vw,3.5r
  .guarantee-card{padding:28px 24px}.closing .button{width:100%}.closing .cta-note{font-size:.8125rem}
 }
 .header .booking-cta .booking-arrow{color:var(--cta)}
+
+/* Cuatro entregables: dos columnas equilibradas y lectura vertical en móvil. */
+.includes .service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;grid-auto-rows:1fr}
+.includes .service-card{padding:36px;min-width:0}
+.includes .service-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}
+.includes .service-top>span{line-height:1.6}
+.includes .service-top svg{flex:0 0 64px;width:64px;height:64px;margin:0;stroke:#bf737a;stroke-width:1.5;fill:none}
+.includes .service-top svg circle{fill:none;stroke:inherit}
+.includes .service-card h3{font-size:clamp(1.4rem,2.2vw,1.8rem);line-height:1.25;margin-bottom:16px;max-width:440px}
+.includes .service-benefit{color:var(--bone);font-size:1.0625rem;line-height:1.6;margin-bottom:14px}
+.includes .service-description{font-size:.9375rem;line-height:1.8;color:#b7b3ad;max-width:510px}
+@media(max-width:700px){.includes .service-grid{grid-template-columns:1fr;grid-auto-rows:auto;gap:18px}.includes .service-card{padding:28px 24px}.includes .service-top{margin-bottom:24px}.includes .service-top svg{flex-basis:56px;width:56px;height:56px}.includes .service-card h3{font-size:1.5rem}}
+@media(min-width:701px){.includes .service-card h3{min-height:2.5em}}
