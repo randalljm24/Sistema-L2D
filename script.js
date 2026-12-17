@@ -31,8 +31,7 @@
     const options={duration:650,easing:ease};
     const offset=innerWidth<=800?12:20;
     motion($('.method-copy',step),[{opacity:.35,transform:`translateX(${-offset}px)`},{opacity:1,transform:'translateX(0)'}],options);
-    motion($('.method-visual',step),[{opacity:.35,transform:`translateX(${offset}px)`},{opacity:1,transform:'translateX(0)'}],{...options,delay:70});
-    visual($('.method-visual',step));
+
   }
   function card(el){
     const d=innerWidth>800?cards.indexOf(el)*180:0;enter(el,0,innerWidth<=800?18:24,d);sequence($$('li',el),d+250,180);
