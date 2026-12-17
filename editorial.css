@@ -1,0 +1,60 @@
+/* Refinamiento editorial. La estructura y los controles viven en styles.css. */
+:root{--line:#ffffff19;--muted:#b7b3ad;--display:"L2D Cal Sans","Segoe UI",Arial,sans-serif}
+body{line-height:1.75}
+h1,h2,h3{font-family:var(--display);text-transform:none;letter-spacing:-.025em}
+h1,h2{font-weight:400;text-wrap:balance}
+h2,.audience .section-intro h2,.founder-copy h2{font-size:clamp(2.15rem,4vw,3.5rem);line-height:1.12;font-weight:400}
+.eyebrow{font-size:.6875rem;font-weight:600;letter-spacing:.11em;color:#b7b3ad;margin-bottom:22px}
+.eyebrow::before{height:1px;width:18px;opacity:.65}
+.section{padding-block:104px}
+.hero.hero-vsl{padding-block:76px 64px}
+.hero-vsl h1{max-width:1000px;font-size:clamp(2.5rem,4.7vw,4.3rem);font-weight:400;line-height:1.1;letter-spacing:-.03em;word-spacing:normal;margin-bottom:28px}
+.hero-description{max-width:690px;font-size:1.125rem;line-height:1.75;margin-bottom:40px;color:#bcb7b0}
+.hero-film{max-width:920px}.film-frame{box-shadow:none;border-color:var(--line)}
+.hero-booking{margin-top:28px;gap:6px}.cta-note{max-width:540px;line-height:1.7}
+.button.booking-cta,.header .button.booking-cta{text-transform:none;font-weight:650;box-shadow:none;background:var(--cta)}
+.button::after{background:none}.booking-cta .booking-arrow{background:#ffffffed}
+.hero-brand-watermark img{opacity:.35}.ambient-particles{opacity:.3}
+.video-border-trail{opacity:.5}
+.audience{gap:80px;padding-top:96px}.audience .problem-list{gap:12px}
+.audience .problem-list li,.audience .problem-list li:first-child{padding:24px;background:#111112;border-color:var(--line);border-radius:8px;font-weight:500}
+.audience .problem-list li>span{background:none;border-color:#d7262e55}
+.talent{margin-top:36px;font-size:1.25rem}.persuasive-underline,.audience .talent u.persuasive-underline{text-decoration-thickness:1px;text-underline-offset:.2em}
+.system-section{padding-block:104px;background:#0f0f10;border-color:var(--line)}
+.system-heading{margin-bottom:40px}.method-step{padding-block:44px;gap:72px}
+.method-copy h3{font-size:1.5rem}.method-copy p{line-height:1.75}.method-visual{padding:30px;border-color:var(--line);background:#141415}
+.method-visual h3{font-size:1.65rem}.method-step.is-current .method-visual{box-shadow:none;border-color:#70333a}
+.ui-label,.service-top>span,.contrast-label{letter-spacing:.08em;font-size:.625rem}
+.includes{padding-block:104px}.includes .section-heading{margin-bottom:36px}.includes h2{font-size:clamp(2.15rem,3.8vw,3.35rem);line-height:1.12}
+.includes .section-heading>p:last-child{margin-top:24px}.service-grid{gap:22px}
+.includes .service-card{display:block;padding:32px;background:#121213;border-color:var(--line);border-radius:8px;box-shadow:none}
+.service-card:hover{box-shadow:none;border-color:#74383e}.includes .service-card h3{font-size:1.35rem;line-height:1.35;margin-bottom:20px}
+.service-top svg{margin-block:24px;width:88px;height:55px}.includes .service-card li{font-size:.9375rem;line-height:1.65;padding-top:16px;margin-top:16px}
+.studio-contribution{display:grid;grid-template-columns:1fr 1fr;gap:48px;border-top:1px solid var(--line);margin-top:40px;padding-top:32px;align-items:center}
+.studio-contribution .eyebrow{margin-bottom:12px}.studio-contribution h3{font-size:1.4rem;font-weight:400}.studio-contribution>p{color:#b7b3ad;max-width:510px}
+.flow-heading{margin-bottom:24px}.flow-context{margin-bottom:32px;color:#b7b3ad;max-width:620px}
+.flow-demo{background:#111112;border-color:var(--line);border-radius:8px}.flow-panel{padding:36px;gap:40px}.flow-explainer h3{font-size:1.65rem;line-height:1.25;margin-bottom:16px}.flow-explainer p{line-height:1.75}
+.flow-tabs button{padding:20px}.flow-demo .ad-ui.large{box-shadow:none}.ad-ui.large strong{font-family:var(--display);font-size:1.9rem;line-height:1.2}.flow-controls{padding:10px 24px}
+.founder{gap:80px}.founder-copy>p:not(.eyebrow){line-height:1.85}.portrait-photo{border-color:var(--line)}.founder-stat{margin-top:32px;padding-top:28px}.founder-stat>strong{font-size:3rem}
+.guarantee-section{padding-bottom:104px}.guarantee-card{padding:48px;gap:36px;background:#131314;border-color:var(--line);border-radius:8px;grid-template-columns:72px 1fr}
+.guarantee-mark svg{width:64px}.guarantee-card h2{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.25;max-width:880px}.guarantee-summary{line-height:1.75}
+.faq{padding-block:96px}.faq summary{line-height:1.5;padding-block:26px}.faq details p{line-height:1.8}
+.closing{padding-block:100px;background:#0d0d0e;border-color:var(--line);text-align:center}.closing h2{font-size:clamp(2.5rem,5vw,4rem);line-height:1.15;margin-bottom:32px}.closing .eyebrow{text-align:center}.closing .eyebrow::before{display:none}.closing .cta-note{margin:20px auto 0}.closing .booking-cta{animation:none;box-shadow:none}.closing .booking-cta::before,.closing .booking-cta::after{display:none}
+.footer{padding-block:18px 22px}
+@media(max-width:800px){
+ .section,.includes{padding-block:76px}.system-section{padding-block:76px}.hero.hero-vsl{padding-block:52px}
+ .hero-vsl h1{font-size:clamp(2.3rem,6vw,3.5rem)}.hero-description{font-size:1rem;max-width:600px}
+ .audience{gap:36px;padding-top:76px}.method-step{gap:28px;padding-block:36px}.method-visual{padding:26px}
+ .service-grid{grid-template-columns:1fr}.includes .service-card{padding:28px}.service-top{display:flex;justify-content:space-between;align-items:center;gap:20px}.service-top svg{width:70px;height:40px;margin:0 0 20px}
+ .studio-contribution{grid-template-columns:1fr;gap:20px}.flow-panel{padding:24px;gap:22px}.flow-tabs button{padding:16px 8px}.flow-explainer h3{font-size:1.45rem}.flow-explainer p{font-size:.875rem}
+ .founder{gap:40px}.guarantee-section{padding-bottom:76px}.guarantee-card{padding:32px;grid-template-columns:1fr;gap:24px}.guarantee-mark svg{width:48px;height:56px}.faq{padding-block:76px}.closing{padding-block:76px}
+}
+@media(max-width:520px){
+ .hero-vsl h1{font-size:clamp(2.15rem,8.4vw,2.7rem);line-height:1.12}.hero-description{margin-bottom:30px}
+ h2,.audience .section-intro h2,.founder-copy h2,.includes h2{font-size:2.15rem}
+ .audience .problem-list li,.audience .problem-list li:first-child{padding:20px 16px;font-size:.9375rem}
+ .includes .service-card{padding:26px 22px}.method-copy{gap:18px}.method-visual h3{font-size:1.5rem}
+ .flow-tabs button{font-size:.625rem}.flow-panel{padding:24px 20px}.flow-controls{padding:8px 18px}
+ .guarantee-card{padding:28px 24px}.closing .button{width:100%}.closing .cta-note{font-size:.8125rem}
+}
+.header .booking-cta .booking-arrow{color:var(--cta)}
