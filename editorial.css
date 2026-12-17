@@ -71,3 +71,9 @@ h2,.audience .section-intro h2,.founder-copy h2{font-size:clamp(2.15rem,4vw,3.5r
 .includes .service-description{font-size:.9375rem;line-height:1.8;color:#b7b3ad;max-width:510px}
 @media(max-width:700px){.includes .service-grid{grid-template-columns:1fr;grid-auto-rows:auto;gap:18px}.includes .service-card{padding:28px 24px}.includes .service-top{margin-bottom:24px}.includes .service-top svg{flex-basis:56px;width:56px;height:56px}.includes .service-card h3{font-size:1.5rem}}
 @media(min-width:701px){.includes .service-card h3{min-height:2.5em}}
+
+/* El recorrido del cliente explica la acción y el paso que sigue. */
+.flow-explainer .flow-outcome{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);color:var(--bone);font-size:.875rem;line-height:1.6}
+.flow-outcome>span{display:block;color:#c6a3a6;font-size:.625rem;letter-spacing:.08em;margin-bottom:6px}
+.flow-demo .content-preview strong{font-size:1.125rem}
+@media(max-width:800px){.flow-explainer .flow-outcome{margin-top:14px;padding-top:12px;font-size:.8125rem}.flow-demo .content-preview strong{font-size:1rem}.flow-panel{gap:18px}}

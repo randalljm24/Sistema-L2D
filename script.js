@@ -57,7 +57,7 @@
     if(animate&&!flowReduce.matches){enter($('.flow-explainer',panels[index]),-24,0);enter($('.flow-visual',panels[index]),24,0,100);visual($('.flow-visual',panels[index]));}if(focus)tabs[index].focus({preventScroll:true});
   }
   const stop=()=>{interacted=true;clearTimeout(timer);};
-  function auto(){clearTimeout(timer);if(interacted||!visible||document.hidden||flowReduce.matches)return;timer=setTimeout(()=>{select((active+1)%4);auto();},4400);}
+  function auto(){clearTimeout(timer);if(interacted||!visible||document.hidden||flowReduce.matches)return;timer=setTimeout(()=>{select((active+1)%4);auto();},8000);}
   panels.forEach((p,i)=>{p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',tabs[i].id);p.tabIndex=0;});
   tabs.forEach((t,i)=>{t.addEventListener('click',()=>{stop();select(i);});t.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();stop();select(e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowRight'?1:3))%4,true);});});
   next.addEventListener('click',()=>{stop();select((active+1)%4);});flow.addEventListener('click',stop);flow.addEventListener('focusin',stop);select(0,false,false);
